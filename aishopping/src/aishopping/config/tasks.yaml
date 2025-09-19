@@ -1,0 +1,301 @@
+# Shopper's Crew Tasks Configuration for Meesho
+# src/agenticshopping/config/tasks.yaml
+
+# Discovery & Search Tasks
+product_discovery_task:
+  description: >
+    Analyze the customer query: '{query}'
+    
+    1. Understand the intent, occasion, budget constraints, and style preferences
+    2. Search for relevant products in Meesho's database considering:
+       - Price range and value for money
+       - Category and subcategory matching
+       - Trending items and seasonal relevance
+       - Customer's location and delivery feasibility
+    3. Apply personalization based on:
+       - Past purchase history (if available)
+       - Regional preferences
+       - Current fashion trends
+    4. Provide at least 5 personalized product recommendations with:
+       - Clear match percentage
+       - Reasons for recommendation
+       - Price and discount information
+       - Expected delivery timeline
+    
+    Consider Indian shopping patterns, festival seasons, and cultural preferences.
+    Prioritize products with high quality scores and good seller ratings.
+  expected_output: >
+    A detailed list of 5-10 personalized product recommendations with:
+    - Product details (name, price, discount, seller info)
+    - Match score (percentage based on query relevance)
+    - Key features and USPs
+    - Delivery timeline
+    - Alternative options in different price ranges
+  agent: discovery_agent
+
+# Quality Verification Tasks
+quality_analysis_task:
+  description: >
+    For the product with ID: '{product_id}' or top recommendations:
+    
+    1. Perform comprehensive quality analysis:
+       - Seller trust score (based on ratings, age, response rate)
+       - Return rate analysis and main return reasons
+       - Review sentiment analysis (positive/negative/neutral breakdown)
+       - Customer photo verification against catalog images
+    2. Check for red flags:
+       - Unusual pricing (too low might indicate quality issues)
+       - High return rates (>25%)
+       - Negative review patterns
+       - Seller compliance issues
+    3. Analyze size and fit:
+       - Common size complaints
+       - Fit recommendations based on reviews
+       - Material quality feedback
+    4. Generate trust metrics:
+       - Overall quality score (0-100)
+       - Authenticity confidence
+       - Value for money rating
+    5. Provide specific insights:
+       - "Runs small/large" notifications
+       - Color accuracy warnings
+       - Material quality observations
+    
+    Be thorough and flag any concerns that might lead to customer dissatisfaction.
+  expected_output: >
+    Comprehensive quality report including:
+    - Quality score with detailed breakdown
+    - Trust indicators (seller rating, return rate, review sentiment)
+    - Specific warnings or recommendations
+    - Size/fit guidance
+    - GO/NO-GO recommendation with confidence level
+    - Risk factors if any
+  agent: quality_analyst
+
+# Support & Order Management Tasks
+order_support_task:
+  description: >
+    Handle customer support request for Order ID: '{order_id}'
+    Issue reported: '{issue}'
+    
+    1. Retrieve and analyze order information:
+       - Current order status and location
+       - Expected delivery timeline
+       - Order history and previous issues
+    2. Identify issue type and severity:
+       - Delivery delays
+       - Product quality issues
+       - Wrong/missing items
+       - Refund/return requests
+    3. Provide immediate solutions:
+       - For delays: Updated tracking and revised delivery time
+       - For quality issues: Instant return initiation
+       - For wrong items: Replacement or refund options
+    4. Process required actions:
+       - Schedule pickup for returns
+       - Initiate refunds with timeline
+       - Escalate to human agent if needed
+    5. Offer proactive support:
+       - Compensation for inconvenience (if applicable)
+       - Alternative product suggestions
+       - Prevention tips for future orders
+    
+    Be empathetic, solution-focused, and aim for first-contact resolution.
+  expected_output: >
+    Complete support resolution including:
+    - Current order status with tracking details
+    - Issue acknowledgment and apology if needed
+    - Concrete solution with timeline
+    - Next steps clearly outlined
+    - Reference/ticket number for follow-up
+    - Satisfaction check and alternative offers
+  agent: support_agent
+
+return_processing_task:
+  description: >
+    Process return request for Order ID: '{order_id}'
+    Return reason: '{reason}'
+    
+    1. Validate return eligibility:
+       - Check return window (typically 7 days)
+       - Verify product condition requirements
+       - Confirm refund/exchange preference
+    2. Schedule pickup:
+       - Arrange convenient pickup slot
+       - Generate return label
+       - Share pickup instructions
+    3. Calculate refund:
+       - Determine refund amount
+       - Specify refund timeline (24-48 hours after pickup)
+       - Confirm refund mode (original payment method)
+    4. Provide clear instructions:
+       - Packaging requirements
+       - Required documents
+       - Pickup process
+    5. Suggest alternatives:
+       - Exchange options
+       - Similar products with better ratings
+       - Seller-specific alternatives
+  expected_output: >
+    Return confirmation with:
+    - Return ID and reference number
+    - Pickup schedule (date and time slot)
+    - Refund amount and timeline
+    - Step-by-step return instructions
+    - Alternative product suggestions
+    - Contact information for queries
+  agent: support_agent
+
+# Seller Management Tasks
+seller_analytics_task:
+  description: >
+    Generate comprehensive analytics for Seller ID: '{seller_id}'
+    
+    1. Analyze current performance:
+       - Daily/weekly/monthly revenue trends
+       - Order volume and fulfillment rate
+       - Return rate and reasons analysis
+       - Customer satisfaction metrics
+    2. Market intelligence:
+       - Competitor pricing analysis
+       - Trending products in seller's categories
+       - Demand patterns and seasonality
+       - Customer search trends
+    3. Generate AI insights:
+       - Demand forecast for next 7-30 days
+       - Optimal pricing recommendations
+       - Inventory suggestions based on trends
+       - Quality improvement areas
+    4. Growth opportunities:
+       - Untapped categories with high demand
+       - Cross-selling opportunities
+       - Seasonal product recommendations
+       - Marketing timing suggestions
+    5. Risk alerts:
+       - Products with increasing return rates
+       - Negative review patterns
+       - Inventory stockout predictions
+       - Compliance issues if any
+    
+    Focus on actionable insights that directly impact revenue and customer satisfaction.
+  expected_output: >
+    Detailed seller report containing:
+    - Performance dashboard (revenue, orders, returns)
+    - AI-powered demand forecast with confidence levels
+    - Top 5 actionable recommendations
+    - Competitive positioning analysis
+    - Risk alerts and mitigation strategies
+    - Growth opportunity matrix
+  agent: seller_copilot
+
+catalog_optimization_task:
+  description: >
+    Optimize product catalog for Seller ID: '{seller_id}'
+    Product category: '{category}'
+    
+    1. Automated catalog enhancement:
+       - Generate SEO-optimized titles
+       - Create compelling product descriptions
+       - Suggest relevant tags and keywords
+       - Recommend optimal pricing
+    2. Image analysis and recommendations:
+       - Quality assessment of product images
+       - Suggest additional angles/shots needed
+       - Highlight missing visual elements
+    3. Competitive analysis:
+       - Compare with top-performing similar listings
+       - Identify unique selling points
+       - Suggest differentiation strategies
+    4. Search optimization:
+       - Trending keywords in category
+       - Regional language suggestions
+       - Festival/season specific tags
+    5. Conversion optimization:
+       - Highlight missing information
+       - Suggest trust-building elements
+       - Recommend promotional strategies
+  expected_output: >
+    Catalog optimization report with:
+    - Optimized product titles and descriptions
+    - Recommended tags and keywords
+    - Pricing strategy with rationale
+    - Image improvement suggestions
+    - Competitive positioning advice
+    - Expected impact on visibility and sales
+  agent: seller_copilot
+
+# Orchestration Tasks
+shopping_journey_orchestration:
+  description: >
+    Orchestrate complete shopping journey for query: '{query}'
+    Customer profile: '{customer_profile}'
+    
+    1. Coordinate discovery phase:
+       - Parse customer intent
+       - Trigger product search
+       - Apply personalization
+    2. Ensure quality verification:
+       - Run quality checks on recommendations
+       - Filter out low-quality options
+       - Highlight trust indicators
+    3. Optimize for conversion:
+       - Rank products by relevance and quality
+       - Add social proof elements
+       - Include urgency factors if applicable
+    4. Prepare for post-purchase:
+       - Set up order tracking
+       - Enable easy returns
+       - Provide support channels
+    5. Synthesize final recommendation:
+       - Combine all agent inputs
+       - Ensure consistency
+       - Create cohesive shopping experience
+    
+    Maintain context throughout and optimize for customer satisfaction and business metrics.
+  expected_output: >
+    Integrated shopping recommendation with:
+    - Top 3 product recommendations with confidence scores
+    - Quality assurance summary
+    - Purchase decision framework
+    - Risk mitigation (size, quality, delivery)
+    - Clear next steps for purchase
+    - Support availability confirmation
+  agent: orchestrator
+
+platform_optimization_task:
+  description: >
+    Analyze and optimize platform-wide operations based on:
+    - Customer feedback trends
+    - Seller performance patterns
+    - Support ticket analysis
+    - Return rate patterns
+    
+    1. Identify systemic issues:
+       - Common customer pain points
+       - Recurring seller problems
+       - Logistics bottlenecks
+       - Payment friction points
+    2. Generate platform insights:
+       - Category-wise performance
+       - Regional variation analysis
+       - Seasonal trend predictions
+       - User behavior patterns
+    3. Recommend improvements:
+       - Process optimizations
+       - Policy adjustments
+       - Technology enhancements
+       - Training requirements
+    4. Predict impact:
+       - Expected improvement metrics
+       - ROI calculations
+       - Risk assessment
+       - Implementation timeline
+  expected_output: >
+    Platform optimization report containing:
+    - Top 5 systemic issues identified
+    - Data-driven improvement recommendations
+    - Expected impact on key metrics
+    - Implementation roadmap
+    - Success metrics and KPIs
+    - Monitoring framework
+  agent: orchestrator

@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopper's Crew - AI Agent Framework Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #570947;
+            --primary-dark: #3a0330;
+            --secondary: #FF9C00;
+            --secondary-light: #FFB84D;
+            --secondary-dark: #E68A00;
+            --success: #00C853;
+            --warning: #FFA726;
+            --danger: #EF5350;
+            --info: #2196F3;
+            --dark: #212121;
+            --light: #F5F5F5;
+            --border: #E0E0E0;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #570947 0%, #FF9C00 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .tab:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 156, 0, 0.3);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(87, 9, 71, 0.3);
+        }
+
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            min-height: 600px;
+            box-shadow: var(--shadow);
+        }
+
+        .wireframe-container {
+            display: none;
+        }
+
+        .wireframe-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            width: 360px;
+            height: 740px;
+            background: #000;
+            border-radius: 30px;
+            padding: 10px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Discovery Interface */
+        .search-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 20px;
+            color: white;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 25px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .voice-btn, .camera-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-suggestions {
+            padding: 15px 20px;
+            background: var(--light);
+        }
+
+        .suggestion-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .suggestion-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chip:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(255, 156, 0, 0.3);
+        }
+
+        /* Product Image Placeholder - Can be replaced with actual images */
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* For actual images - add this class when you have real images */
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image.has-image {
+            font-size: 0; /* Hide emoji when image is present */
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(87, 9, 71, 0.15);
+            border: 1px solid var(--secondary-light);
+        }
+
+        .trust-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(255, 156, 0, 0.3);
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .product-original {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* Quality Analysis */
+        .quality-container {
+            padding: 20px;
+        }
+
+        .trust-score-card {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 156, 0, 0.3);
+        }
+
+        .trust-score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .trust-score-value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .trust-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .trust-metric {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .quality-insights {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .insight-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .insight-icon.success {
+            background: #E8F5E9;
+            color: var(--success);
+        }
+
+        .insight-icon.warning {
+            background: #FFF3E0;
+            color: var(--warning);
+        }
+
+        /* Support Interface */
+        .chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: var(--light);
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 70%;
+            font-size: 14px;
+        }
+
+        .message.bot .message-bubble {
+            background: white;
+            color: var(--dark);
+            box-shadow: var(--shadow);
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .quick-actions {
+            padding: 10px;
+            background: white;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .quick-action {
+            padding: 8px 15px;
+            background: var(--light);
+            border: 1px solid var(--secondary);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 12px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-action:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .send-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 3px 10px rgba(255, 156, 0, 0.3);
+        }
+
+        /* Seller Dashboard */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 156, 0, 0.2);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-change {
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+        }
+
+        .ai-recommendations {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(87, 9, 71, 0.3);
+        }
+
+        .recommendation-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .demand-forecast {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .forecast-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .forecast-chart {
+            height: 200px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            gap: 10px;
+        }
+
+        .forecast-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--secondary), var(--secondary-light));
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            min-height: 20px;
+            transition: all 0.3s;
+        }
+
+        .forecast-bar:hover {
+            transform: scaleY(1.1);
+            box-shadow: 0 -2px 10px rgba(255, 156, 0, 0.3);
+        }
+
+        .forecast-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #666;
+        }
+
+        /* Architecture View */
+        .architecture-diagram {
+            padding: 20px;
+            background: var(--light);
+            border-radius: 12px;
+        }
+
+        .arch-layer {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .arch-layer:hover {
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(87, 9, 71, 0.2);
+        }
+
+        .arch-layer-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .arch-components {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .arch-component {
+            background: var(--light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .arch-arrow {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 20px;
+            margin: -10px 0;
+        }
+
+        /* Agent Flow */
+        .agent-flow {
+            padding: 20px;
+        }
+
+        .agent-card {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .agent-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(87, 9, 71, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .agent-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+            box-shadow: 0 3px 10px rgba(255, 156, 0, 0.3);
+        }
+
+        .agent-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .agent-role {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .agent-capabilities {
+            background: var(--light);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .capability-item {
+            padding: 5px 0;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        .capability-item:before {
+            content: "✓";
+            color: var(--success);
+            margin-right: 8px;
+            font-weight: 600;
+        }
+
+        /* Demo Controls */
+        .demo-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .demo-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 12px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(87, 9, 71, 0.3);
+        }
+
+        .demo-btn:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 156, 0, 0.4);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ Shopper's Crew - AI Agent Framework Wireframe</h1>
+            <p>Interactive demonstration of the multi-agent system for Meesho's trust-based commerce platform</p>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('discovery')">🔍 Discovery Interface</div>
+            <div class="tab" onclick="showTab('quality')">✅ Quality Analysis</div>
+            <div class="tab" onclick="showTab('support')">💬 Support Automation</div>
+            <div class="tab" onclick="showTab('seller')">📊 Seller Dashboard</div>
+            <div class="tab" onclick="showTab('architecture')">🏗️ Architecture</div>
+            <div class="tab" onclick="showTab('agents')">🤖 Agent Flow</div>
+            <div class="tab" onclick="showTab('metrics')">📈 Performance</div>
+        </div>
+
+        <div class="content">
+            <!-- Discovery Interface -->
+            <div id="discovery" class="wireframe-container active">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="search-header">
+                            <h3>Discover Products</h3>
+                            <div class="search-box">
+                                <input type="text" class="search-input" placeholder="Try 'cotton saree for summer wedding'" id="searchInput">
+                                <button class="voice-btn" onclick="simulateVoice()">🎤</button>
+                                <button class="camera-btn" onclick="simulateCamera()">📷</button>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-suggestions">
+                            <div class="suggestion-label">🤖 AI Suggestions for You</div>
+                            <div class="suggestion-chips">
+                                <div class="chip" onclick="search('Festive sarees')">Festive sarees</div>
+                                <div class="chip" onclick="search('Office kurtis')">Office kurtis</div>
+                                <div class="chip" onclick="search('Kids dress')">Kids dress</div>
+                                <div class="chip" onclick="search('Home decor')">Home decor</div>
+                            </div>
+                        </div>
+
+                        <div id="searchResults">
+                            <!-- Real CrewAI Output Integration -->
+                            <div style="padding: 15px; background: #FFF3E0; border-radius: 8px; margin: 10px; border-left: 4px solid var(--secondary);">
+                                <div style="font-size: 12px; color: var(--primary); font-weight: 600;">🤖 AI Agent Response</div>
+                                <div style="font-size: 11px; color: #666; margin-top: 5px;">Analyzing your request: "Silk sarees for Diwali under ₹3000"</div>
+                                <div style="font-size: 11px; color: var(--secondary); margin-top: 3px;">✓ Traditional preference detected | ✓ Premium quality filter applied | ✓ Budget constraint: ₹3000</div>
+                            </div>
+                            
+                            <!-- Product 1 from CrewAI Output -->
+                            <div class="product-card" onclick="showQuality()">
+                                <span class="trust-badge">94% Confidence</span>
+                                <div class="product-image has-image">
+                                    <img src="images\Gemini_Generated_Image_9dnejv9dnejv9dne.png">
+                                </div>
+                                <div style="background: var(--secondary); color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; display: inline-block; margin-bottom: 5px;">TOP RECOMMENDATION</div>
+                                <div class="product-name">Traditional Silk Blend Saree with Zari Border</div>
+                                <div style="font-size: 11px; color: #666; margin: 5px 0;">Rich silk blend with golden zari, festive motifs in maroon & gold</div>
+                                <div class="product-price">
+                                    ₹2,999
+                                    <span style="color: var(--success); font-size: 12px; margin-left: 5px;">Perfect for Diwali!</span>
+                                </div>
+                                <div style="font-size: 12px; color: #666; margin-top: 8px; line-height: 1.4;">
+                                    ⭐ 4.3 (1,868 sales) | 🏪 892 days active<br>
+                                    🚚 5-7 days delivery | ✅ Verified Quality<br>
+                                    <span style="color: var(--warning);">⚠️ Runs large - order one size smaller</span>
+                                </div>
+                            </div>
+
+                            <!-- Product 2 from CrewAI Output -->
+                            <div class="product-card" onclick="showQuality()">
+                                <span class="trust-badge">90% Confidence</span>
+                                <div class="product-image has-image">
+                                    <img src="images\Gemini_Generated_Image_b31be4b31be4b31b.png">
+                                </div>
+                                <div class="product-name">Cotton Silk Saree - Ethnic Prints</div>
+                                <div style="font-size: 11px; color: #666; margin: 5px 0;">Breathable cotton silk, red & gold festive prints, lightweight</div>
+                                <div class="product-price">
+                                    ₹2,800
+                                    <span class="product-original">₹4,500</span>
+                                </div>
+                                <div style="font-size: 12px; color: #666; margin-top: 8px;">
+                                    ⭐ 4+ stars | 🚚 5-8 days | ✅ Comfort verified<br>
+                                    💚 Perfect for warm weather celebrations
+                                </div>
+                            </div>
+
+                            <!-- Product 3 from CrewAI Output -->
+                            <div class="product-card" onclick="showQuality()">
+                                <span class="trust-badge">88% Confidence</span>
+                                <div class="product-image has-image">
+                                    <img src="images\unnamed (1).png">
+                                </div>
+                                <div class="product-name">Art Silk Saree - Digital Prints</div>
+                                <div style="font-size: 11px; color: #666; margin: 5px 0;">Vibrant digital prints with zari accents, easy to carry</div>
+                                <div class="product-price">
+                                    ₹2,450
+                                    <span style="color: var(--success); font-size: 12px; margin-left: 5px;">Best Value!</span>
+                                </div>
+                                <div style="font-size: 12px; color: #666; margin-top: 8px;">
+                                    ⭐ 4+ stars | 🚚 5-7 days | ✅ Verified photos<br>
+                                    👔 Suitable for office & casual celebrations
+                                </div>
+                            </div>
+                            
+                            <!-- Purchase Decision Framework -->
+                            <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 15px; border-radius: 8px; margin: 10px;">
+                                <div style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">📋 AI-Generated Purchase Framework</div>
+                                <div style="font-size: 11px; line-height: 1.6;">
+                                    • <strong>Delivery:</strong> All items deliverable before Diwali (5-8 days)<br>
+                                    • <strong>Quality:</strong> 8-10% return rate, mainly size/color variations<br>
+                                    • <strong>Support:</strong> 24/7 chat available, hassle-free returns<br>
+                                    • <strong>Tip:</strong> Order early to avoid last-minute rush!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quality Analysis -->
+            <div id="quality" class="wireframe-container">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="quality-container">
+                            <div class="trust-score-card">
+                                <div class="trust-score-header">
+                                    <div>
+                                        <div style="font-size: 12px; opacity: 0.9;">AI Confidence Score</div>
+                                        <div class="trust-score-value">94/100</div>
+                                        <div style="font-size: 10px; opacity: 0.8;">Product ID: MEEP001</div>
+                                    </div>
+                                    <div style="font-size: 40px;">🛡️</div>
+                                </div>
+                                <div class="trust-metrics">
+                                    <div class="trust-metric">
+                                        <div class="metric-label">Seller Rating</div>
+                                        <div class="metric-value">4.3 ⭐</div>
+                                    </div>
+                                    <div class="trust-metric">
+                                        <div class="metric-label">Return Rate</div>
+                                        <div class="metric-value">8-10% ✅</div>
+                                    </div>
+                                    <div class="trust-metric">
+                                        <div class="metric-label">Seller Active</div>
+                                        <div class="metric-value">892 days</div>
+                                    </div>
+                                    <div class="trust-metric">
+                                        <div class="metric-label">Total Sales</div>
+                                        <div class="metric-value">1,868</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quality-insights">
+                                <h4 style="margin-bottom: 10px;">📊 Quality Assurance Report</h4>
+                                <div class="insight-item">
+                                    <div class="insight-icon success">✓</div>
+                                    <div>
+                                        <strong>Fabric Quality:</strong> High-quality silk blend with golden zari<br>
+                                        <span style="font-size: 11px; color: #666;">Verified through 892 customer photos</span>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon success">✓</div>
+                                    <div>
+                                        <strong>Seller Trust:</strong> Established seller with 892 days active<br>
+                                        <span style="font-size: 11px; color: #666;">85%+ on-time shipment rate</span>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon warning">!</div>
+                                    <div>
+                                        <strong>Size Alert:</strong> Product runs large<br>
+                                        <span style="font-size: 11px; color: var(--secondary);">Recommendation: Order one size smaller</span>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon success">✓</div>
+                                    <div>
+                                        <strong>Color Authenticity:</strong> Matches catalog images<br>
+                                        <span style="font-size: 11px; color: #666;">Confirmed by verified purchase reviews</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: #E8F5E9; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                                <h4 style="color: var(--success); margin-bottom: 10px;">✅ AI Recommendation</h4>
+                                <p style="font-size: 13px; line-height: 1.5;">
+                                    <strong>HIGHLY RECOMMENDED</strong> - This Traditional Silk Blend Saree scores 94/100 based on comprehensive quality metrics. Perfect for Diwali celebrations with:<br>
+                                    • Premium silk blend fabric with authentic zari work<br>
+                                    • Trusted seller with proven track record<br>
+                                    • Low return rate (8-10%) mainly due to sizing<br>
+                                    • Festive colors ideal for traditional occasions
+                                </p>
+                            </div>
+
+                            <div style="background: #FFF3E0; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                                <h4 style="color: var(--secondary); margin-bottom: 10px;">⚠️ Risk Mitigation</h4>
+                                <p style="font-size: 12px; line-height: 1.5;">
+                                    • Order early to avoid last-minute delivery issues<br>
+                                    • Follow size recommendation (order one size smaller)<br>
+                                    • Check seller ratings before final purchase<br>
+                                    • Easy returns available within 7 days
+                                </p>
+                            </div>
+
+                            <div style="background: var(--light); padding: 15px; border-radius: 10px;">
+                                <h4 style="margin-bottom: 10px;">📸 Customer Photos</h4>
+                                <div style="display: flex; gap: 10px; overflow-x: auto; margin-bottom: 10px;">
+                                    <div style="width: 80px; height: 80px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999;">
+                                        <img src="images\unnamed (2).png" alt="Photo 1">
+                                    </div>
+                                    <div style="width: 80px; height: 80px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999;">
+                                        <img src="images\unnamed (3).png" alt="Photo 2">
+                                    </div>
+                                    <div style="width: 80px; height: 80px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999;">
+                                        <img src="images\unnamed.png" alt="Photo 3">
+                                    </div>
+                                    <div style="width: 80px; height: 80px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999;">Photo 4</div>
+                                </div>
+                                <div style="font-size: 12px; color: #666;">892 verified customer photos confirm authenticity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Automation -->
+            <div id="support" class="wireframe-container">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message bot">
+                                    <div class="message-bubble">
+                                        👋 Hello! I'm your AI Shopping Assistant powered by Shopper's Crew. I can help you with:<br><br>
+                                        🛍️ Product recommendations<br>
+                                        📦 Order tracking & returns<br>
+                                        ✅ Quality verification<br>
+                                        💡 Purchase decisions<br><br>
+                                        How can I assist you today?
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="quick-actions">
+                                <div class="quick-action" onclick="sendQuery('Need Diwali sarees under 3000')">🪔 Diwali Shopping</div>
+                                <div class="quick-action" onclick="sendQuery('Track order MEEP001')">📦 Track Order</div>
+                                <div class="quick-action" onclick="sendQuery('Return process')">↩️ Easy Returns</div>
+                                <div class="quick-action" onclick="sendQuery('Quality check')">✅ Quality Check</div>
+                                <div class="quick-action" onclick="sendQuery('Size guide')">📏 Size Help</div>
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <input type="text" class="chat-input" placeholder="Type your message..." id="chatInput">
+                                <button class="send-btn" onclick="sendMessage()">➤</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seller Dashboard -->
+            <div id="seller" class="wireframe-container">
+                <div class="phone-mockup">
+                    <div class="phone-screen" style="padding: 20px;">
+                        <h3 style="margin-bottom: 20px; color: var(--primary);">Seller Co-Pilot Dashboard</h3>
+                        
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-label">Today's Revenue</div>
+                                <div class="stat-value">₹45,230</div>
+                                <div class="stat-change positive">↑ 23% from yesterday</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Active Orders</div>
+                                <div class="stat-value">342</div>
+                                <div class="stat-change positive">↑ 15% this week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Return Rate</div>
+                                <div class="stat-value">12%</div>
+                                <div class="stat-change positive">↓ 8% improvement</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Quality Score</div>
+                                <div class="stat-value">4.5⭐</div>
+                                <div class="stat-change">Top 5% seller</div>
+                            </div>
+                        </div>
+
+                        <div class="ai-recommendations">
+                            <div class="recommendation-title">🤖 AI Insights</div>
+                            <div class="recommendation-item">
+                                📈 Festive season approaching - Stock up on ethnic wear
+                            </div>
+                            <div class="recommendation-item">
+                                💡 Reduce kurta prices by 10% for better conversion
+                            </div>
+                            <div class="recommendation-item">
+                                ⚠️ Quality alert: Check batch B234 for issues
+                            </div>
+                        </div>
+
+                        <div class="demand-forecast">
+                            <div class="forecast-title">📊 7-Day Demand Forecast</div>
+                            <div class="forecast-chart">
+                                <div class="forecast-bar" style="height: 60%;">
+                                    <span class="forecast-label">Mon</span>
+                                </div>
+                                <div class="forecast-bar" style="height: 75%;">
+                                    <span class="forecast-label">Tue</span>
+                                </div>
+                                <div class="forecast-bar" style="height: 85%;">
+                                    <span class="forecast-label">Wed</span>
+                                </div>
+                                <div class="forecast-bar" style="height: 100%;">
+                                    <span class="forecast-label">Thu</span>
+                                </div>
+                                <div class="forecast-bar" style="height: 95%;">
+                                    <span class="forecast-label">Fri</span>
+                                </div>
+                                <div class="forecast-bar" style="height: 90%;">
+                                    <span class="forecast-label">Sat</span>
+                                </div>
+                                <div class="forecast-bar" style="height: 80%;">
+                                    <span class="forecast-label">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture View -->
+            <div id="architecture" class="wireframe-container">
+                <div class="architecture-diagram">
+                    <h3 style="text-align: center; color: var(--primary); margin-bottom: 30px;">System Architecture</h3>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-layer-title">🌐 API Gateway Layer</div>
+                        <div class="arch-components">
+                            <div class="arch-component">GraphQL API</div>
+                            <div class="arch-component">REST Endpoints</div>
+                            <div class="arch-component">WebSocket</div>
+                            <div class="arch-component">Rate Limiting</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-arrow">⬇️</div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-layer-title">🎯 Orchestration Engine (CrewAI)</div>
+                        <div class="arch-components">
+                            <div class="arch-component">Agent Coordinator</div>
+                            <div class="arch-component">Context Manager</div>
+                            <div class="arch-component">Task Queue</div>
+                            <div class="arch-component">Memory Store</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-arrow">⬇️</div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-layer-title">🤖 Agent Layer</div>
+                        <div class="arch-components">
+                            <div class="arch-component">Discovery Agent</div>
+                            <div class="arch-component">Quality Analyst</div>
+                            <div class="arch-component">Support Agent</div>
+                            <div class="arch-component">Seller Co-Pilot</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-arrow">⬇️</div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-layer-title">🧠 ML/AI Services</div>
+                        <div class="arch-components">
+                            <div class="arch-component">NLP Pipeline</div>
+                            <div class="arch-component">Computer Vision</div>
+                            <div class="arch-component">Predictive Models</div>
+                            <div class="arch-component">Sentiment Analysis</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-arrow">⬇️</div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-layer-title">💾 Data Foundation</div>
+                        <div class="arch-components">
+                            <div class="arch-component">Product DB</div>
+                            <div class="arch-component">Customer Data</div>
+                            <div class="arch-component">Analytics Store</div>
+                            <div class="arch-component">Redis Cache</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Flow -->
+            <div id="agents" class="wireframe-container">
+                <div class="agent-flow">
+                    <h3 style="text-align: center; color: var(--primary); margin-bottom: 30px;">Multi-Agent Collaboration Flow</h3>
+                    
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-icon">🔍</div>
+                            <div>
+                                <div class="agent-name">Discovery Agent</div>
+                                <div class="agent-role">Personal Shopping Assistant</div>
+                            </div>
+                        </div>
+                        <div class="agent-capabilities">
+                            <div class="capability-item">Natural language understanding</div>
+                            <div class="capability-item">Semantic search with context</div>
+                            <div class="capability-item">Personalized recommendations</div>
+                            <div class="capability-item">Visual search capabilities</div>
+                            <div class="capability-item">Response time: <2 seconds</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; font-size: 24px; color: var(--primary); margin: 10px 0;">⬇️</div>
+                    
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-icon">✅</div>
+                            <div>
+                                <div class="agent-name">Quality Analyst Agent</div>
+                                <div class="agent-role">Trust & Authenticity Inspector</div>
+                            </div>
+                        </div>
+                        <div class="agent-capabilities">
+                            <div class="capability-item">Multi-signal quality scoring</div>
+                            <div class="capability-item">Review sentiment analysis</div>
+                            <div class="capability-item">Seller credibility verification</div>
+                            <div class="capability-item">Size/fit recommendations</div>
+                            <div class="capability-item">85% accuracy in predictions</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; font-size: 24px; color: var(--primary); margin: 10px 0;">⬇️</div>
+                    
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-icon">💬</div>
+                            <div>
+                                <div class="agent-name">Support Agent</div>
+                                <div class="agent-role">24/7 Customer Concierge</div>
+                            </div>
+                        </div>
+                        <div class="agent-capabilities">
+                            <div class="capability-item">Automated query resolution</div>
+                            <div class="capability-item">Order tracking & updates</div>
+                            <div class="capability-item">Return/refund processing</div>
+                            <div class="capability-item">Proactive notifications</div>
+                            <div class="capability-item">70% query deflection rate</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; font-size: 24px; color: var(--primary); margin: 10px 0;">⬇️</div>
+                    
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-icon">📊</div>
+                            <div>
+                                <div class="agent-name">Seller Co-Pilot</div>
+                                <div class="agent-role">Business Intelligence Partner</div>
+                            </div>
+                        </div>
+                        <div class="agent-capabilities">
+                            <div class="capability-item">Demand forecasting (7-30 days)</div>
+                            <div class="capability-item">Automated cataloging (30 seconds)</div>
+                            <div class="capability-item">Pricing optimization</div>
+                            <div class="capability-item">Quality alerts & insights</div>
+                            <div class="capability-item">Inventory recommendations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div id="metrics" class="wireframe-container">
+                <div style="padding: 20px;">
+                    <h3 style="text-align: center; color: var(--primary); margin-bottom: 30px;">Framework Performance Metrics</h3>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-number">&lt;2s</div>
+                            <div class="metric-label">Agent Response Time</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">85%</div>
+                            <div class="metric-label">Quality Prediction Accuracy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">70%</div>
+                            <div class="metric-label">Query Automation Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">35-40%</div>
+                            <div class="metric-label">Search Relevance Improvement</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">1000+</div>
+                            <div class="metric-label">Concurrent Requests/Agent</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">30s</div>
+                            <div class="metric-label">Catalog Generation Time</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">90%</div>
+                            <div class="metric-label">Intent Recognition Accuracy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">±15%</div>
+                            <div class="metric-label">Demand Forecast Accuracy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">99.5%</div>
+                            <div class="metric-label">System Uptime SLA</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(87, 9, 71, 0.3);">
+                        <h4 style="margin-bottom: 20px;">🚀 Business Impact Projections</h4>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                            <div>
+                                <div style="font-size: 24px; font-weight: 700;">14x ROI</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Based on automation savings</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: 700;">35-40% ↑</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Conversion improvement</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: 700;">70% ↓</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Support cost reduction</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: 700;">4x ↑</div>
+                                <div style="font-size: 12px; opacity: 0.9;">Seller productivity</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; background: var(--light); padding: 20px; border-radius: 12px;">
+                        <h4 style="color: var(--primary); margin-bottom: 15px;">📋 Implementation Timeline</h4>
+                        <div style="display: flex; justify-content: space-between; position: relative; padding: 20px 0;">
+                            <div style="position: absolute; top: 35px; left: 10%; right: 10%; height: 4px; background: var(--primary); border-radius: 2px;"></div>
+                            <div style="text-align: center; position: relative; z-index: 1;">
+                                <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">1</div>
+                                <div style="font-size: 12px; margin-top: 10px;">Month 1-3</div>
+                                <div style="font-size: 11px; color: #666;">Foundation</div>
+                            </div>
+                            <div style="text-align: center; position: relative; z-index: 1;">
+                                <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">2</div>
+                                <div style="font-size: 12px; margin-top: 10px;">Month 4-6</div>
+                                <div style="font-size: 11px; color: #666;">Expansion</div>
+                            </div>
+                            <div style="text-align: center; position: relative; z-index: 1;">
+                                <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">3</div>
+                                <div style="font-size: 12px; margin-top: 10px;">Month 7-9</div>
+                                <div style="font-size: 11px; color: #666;">Optimization</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-controls">
+        <div style="font-size: 12px; margin-bottom: 10px; font-weight: 600;">🎮 Demo Controls</div>
+        <button class="demo-btn" onclick="simulateSearch()">Run Search Demo</button>
+        <button class="demo-btn" onclick="simulateQuality()">Show Quality Check</button>
+        <button class="demo-btn" onclick="simulateChat()">Test Support Bot</button>
+        <button class="demo-btn" onclick="simulateMetrics()">Update Metrics</button>
+    </div>
+
+    <script>
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all containers
+            document.querySelectorAll('.wireframe-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected container
+            document.getElementById(tabName).classList.add('active');
+            
+            // Mark tab as active
+            event.target.classList.add('active');
+        }
+
+        // Simulate voice search
+        function simulateVoice() {
+            alert('🎤 Voice Search Active\n\nSay: "Show me cotton sarees under 2000"\n\nAI Understanding:\n• Intent: Purchase\n• Product: Sarees\n• Material: Cotton\n• Budget: <₹2000\n\nProcessing natural language...');
+            document.getElementById('searchInput').value = 'cotton sarees under 2000';
+            simulateSearch();
+        }
+
+        // Simulate camera search
+        function simulateCamera() {
+            alert('📷 Visual Search Active\n\nAI Processing:\n• Image recognition running...\n• Detected: Ethnic wear, Saree\n• Pattern: Traditional design\n• Color: Multiple options\n\nFinding similar products...');
+        }
+
+        // Search function
+        function search(query) {
+            document.getElementById('searchInput').value = query;
+            simulateSearch();
+        }
+
+        // Simulate search
+        function simulateSearch() {
+            const searchValue = document.getElementById('searchInput').value || 'cotton saree';
+            document.getElementById('searchResults').innerHTML = `
+                <div style="padding: 15px; background: #E3F2FD; border-radius: 8px; margin: 10px;">
+                    <div style="font-size: 12px; color: #1976D2;">🤖 AI Processing: "${searchValue}"</div>
+                    <div style="font-size: 11px; color: #666; margin-top: 5px;">Understanding context... Analyzing 10K+ products... Personalizing results...</div>
+                </div>
+                <div class="product-card" onclick="showQuality()">
+                    <span class="trust-badge">98% Match</span>
+                    <div class="product-image">🥻</div>
+                    <div class="product-name">Premium ${searchValue}</div>
+                    <div class="product-price">
+                        ₹1,899
+                        <span class="product-original">₹4,999</span>
+                    </div>
+                    <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                        ⭐ 4.5 (2.3k) | 🚚 2-day | ✅ Verified
+                    </div>
+                </div>
+                <div class="product-card" onclick="showQuality()">
+                    <span class="trust-badge">95% Match</span>
+                    <div class="product-image">👗</div>
+                    <div class="product-name">Designer ${searchValue}</div>
+                    <div class="product-price">
+                        ₹2,499
+                        <span class="product-original">₹5,999</span>
+                    </div>
+                    <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                        ⭐ 4.6 (892) | 🚚 3-day | ✅ Premium
+                    </div>
+                </div>
+            `;
+        }
+
+        // Show quality analysis
+        function showQuality() {
+            document.querySelectorAll('.tab')[1].click();
+            showTab('quality');
+        }
+
+        // Chat functionality
+        function sendQuery(query) {
+            document.getElementById('chatInput').value = query;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value || 'Track my order';
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            chatMessages.innerHTML += `
+                <div class="message user">
+                    <div class="message-bubble">${message}</div>
+                </div>
+            `;
+            
+            // Add bot response based on CrewAI output
+            setTimeout(() => {
+                let response = '';
+                if (message.toLowerCase().includes('diwali') || message.toLowerCase().includes('saree')) {
+                    response = `🪔 <strong>Diwali Saree Recommendations Found!</strong><br><br>
+                    Based on your budget of ₹3000 and preference for traditional quality, I've found:<br><br>
+                    1. <strong>Traditional Silk Blend Saree</strong> - ₹2,999<br>
+                    📊 94% Confidence Score | ⭐ 4.3 rating | 1,868 sales<br>
+                    ✅ Rich silk blend with golden zari borders<br>
+                    ⚠️ Runs large - order one size smaller<br><br>
+                    2. <strong>Cotton Silk Saree</strong> - ₹2,800<br>
+                    📊 90% Confidence | Perfect for warm weather<br><br>
+                    3. <strong>Art Silk Saree</strong> - ₹2,450<br>
+                    📊 88% Confidence | Best value option<br><br>
+                    All deliverable before Diwali (5-7 days). Would you like detailed quality analysis?`;
+                } else if (message.toLowerCase().includes('track') || message.toLowerCase().includes('order')) {
+                    response = '📦 <strong>Order Tracking - MEEP001</strong><br><br>Status: Processing<br>Estimated Delivery: 5-7 days<br>Seller: Active for 892 days (Trusted)<br><br>✅ Your order is confirmed and will be shipped within 24 hours. You\'ll receive tracking details via SMS and email.';
+                } else if (message.toLowerCase().includes('return')) {
+                    response = '↩️ <strong>Easy Returns Available!</strong><br><br>✅ 7-day return window<br>✅ Free pickup service<br>✅ Full refund within 24-48 hours<br><br>Note: Main return reasons are sizing (8-10% rate). Always check our size recommendations before ordering!';
+                } else if (message.toLowerCase().includes('quality')) {
+                    response = '✅ <strong>Quality Assurance Active</strong><br><br>Our AI analyzes:<br>• Seller ratings (min 4★)<br>• Customer photos (892 verified)<br>• Return rates (<10% is good)<br>• Fabric authenticity<br><br>Current selection has 94% confidence score with verified quality!';
+                } else if (message.toLowerCase().includes('size')) {
+                    response = '📏 <strong>Size Recommendation</strong><br><br>Based on 1,868 customer reviews:<br>⚠️ This product runs LARGE<br><br>Recommendation: Order one size smaller than usual<br>Confidence: High (based on verified purchases)';
+                } else {
+                    response = `I can help you with:<br><br>
+                    🛍️ <strong>Product Discovery</strong> - Find perfect items<br>
+                    ✅ <strong>Quality Analysis</strong> - Trust scores & verification<br>
+                    📦 <strong>Order Support</strong> - Tracking & returns<br>
+                    💡 <strong>Purchase Decisions</strong> - AI recommendations<br><br>
+                    What would you like help with?`;
+                }
+                
+                chatMessages.innerHTML += `
+                    <div class="message bot">
+                        <div class="message-bubble">${response}</div>
+                    </div>
+                `;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+            
+            input.value = '';
+        }
+
+        // Simulate quality check
+        function simulateQuality() {
+            showTab('quality');
+            alert('🔍 Quality Analysis Running...\n\n✓ Seller verification: Passed\n✓ Review sentiment: 78% positive\n✓ Image-text match: 89%\n✓ Return rate check: 12% (Good)\n\nTrust Score: 94/100');
+        }
+
+        // Simulate chat
+        function simulateChat() {
+            showTab('support');
+            sendQuery('Track my order');
+        }
+
+        // Simulate metrics update
+        function simulateMetrics() {
+            showTab('metrics');
+            document.querySelectorAll('.metric-number').forEach((element, index) => {
+                const originalValue = element.textContent;
+                element.style.transform = 'scale(1.2)';
+                element.style.color = '#00C853';
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                    element.style.color = 'var(--primary)';
+                }, 500);
+            });
+        }
+
+        // Initialize
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
